@@ -1,0 +1,9 @@
+# Build output
+/target/
+/dist/
+*.zip
+
+# Per-user files the plugin and setup write next to vodka.exe
+stuur/mapping.txt
+stuur/ffb.log
+*.bak

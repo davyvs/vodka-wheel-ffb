@@ -1,0 +1,15 @@
+[package]
+name = "stuur_ffb"
+version = "0.4.1"
+edition = "2021"
+build = "build.rs"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/davyvs/vodka-wheel-ffb"
+description = "Steering wheel support with force feedback for VODKA: a virtual SDL gamepad for the wheel and pedals, and force feedback from vehicle data read through ViceHook, played as DirectInput effects."
+
+[lib]
+crate-type = ["cdylib"]
+
+[profile.release]
+opt-level = 2
+debug = false

@@ -1,0 +1,28 @@
+// Version information shown in the file's properties (Details tab).
+1 VERSIONINFO
+FILEVERSION 0,4,1,0
+PRODUCTVERSION 0,4,1,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS 0x40004L
+FILETYPE 0x2L
+FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "Steering wheel and force feedback plugin for VODKA (loaded by VISE)"
+            VALUE "FileVersion", "0.4.1"
+            VALUE "InternalName", "stuur-ffb"
+            VALUE "OriginalFilename", "stuur-ffb.asi"
+            VALUE "ProductName", "VODKA Wheel FFB"
+            VALUE "ProductVersion", "0.4.1"
+            VALUE "Comments", "Open source: the full source is in the release zip (source folder)."
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

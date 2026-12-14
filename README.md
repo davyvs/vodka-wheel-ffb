@@ -21,9 +21,12 @@ This is an early version, tested on one Fanatec ClubSport wheel base. Keep your 
 
 ## Requirements
 
-- VODKA 0.6.x with the game build 1.0.2.1.
-- **VISE** installed in your VODKA folder: `xinput1_4.dll`, `vise_core.dll` and `ViceHook.dll` next to `vodka.exe`. VISE loads the plugin, and ViceHook gives it the car data for the force feedback.
-- **SDL3** installed in the VODKA launcher under **Runtimes** (`SDL3.dll` next to `vodka.exe`).
+- **[VODKA](https://github.com/skuza-oss/vodka/releases/latest)** with the game build 1.0.2.1. Tested on VODKA 0.6.3.
+- **[VISE](https://github.com/letilav0/VISE/releases/latest)**: it loads the plugin, and its ViceHook gives the plugin the car data for the force feedback.
+  - VODKA 0.7.0 or newer: install it in the launcher under **Mods → VISE**.
+  - Older VODKA: download `VISE-Runner-Bundle-<version>-windows-x64.zip` from the link above, extract it and double-click `Install-VISE.cmd`. It finds your VODKA folder by itself.
+  - Afterwards `xinput1_4.dll`, `vise_core.dll` and `ViceHook.dll` are next to `vodka.exe`. More on the [VISE website](https://letilav0.github.io/VISE/).
+- **SDL3**: install it in the VODKA launcher under **Runtimes → SDL3**. To do it by hand, download `SDL3-3.4.20-win32-x64.zip` from the [SDL 3.4.20 release](https://github.com/libsdl-org/SDL/releases/tag/release-3.4.20) (the version VODKA uses) and put `SDL3.dll` next to `vodka.exe`.
 - A wheel with force feedback that works through DirectInput (most Fanatec, Logitech, Thrustmaster and Moza wheels do).
 - Pedals connected to the wheel base, or on their own USB connection (for example Fanatec ClubSport Pedals over USB). The setup finds them either way.
 
@@ -106,4 +109,4 @@ The plugin is an unsigned DLL that is loaded into the game, and `Setup wheel.cmd
 3. Start `stuur\Setup wheel.cmd` en volg de stappen.
 4. Start VODKA gewoon via de launcher.
 
-Je hebt VISE en SDL3 nodig. Pedalen mogen op de stuurbasis zitten of los via USB. Bijstellen doe je in `stuur\ffb.ini`. Bij problemen kijk je in `stuur\ffb.log`.
+Je hebt [VISE](https://github.com/letilav0/VISE/releases/latest) nodig (in VODKA 0.7+ via **Mods → VISE**, anders `Install-VISE.cmd` uit de zip) en SDL3 (in de VODKA-launcher onder **Runtimes**). Pedalen mogen op de stuurbasis zitten of los via USB. Bijstellen doe je in `stuur\ffb.ini`. Bij problemen kijk je in `stuur\ffb.log`.

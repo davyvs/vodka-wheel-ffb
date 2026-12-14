@@ -1,4 +1,4 @@
-# VODKA Wheel + Force Feedback (stuur-ffb) 0.4.1
+# VODKA Wheel + Force Feedback (stuur-ffb) 0.4.2
 
 **Download:** the latest zip is on the [Releases page](https://github.com/davyvs/vodka-wheel-ffb/releases/latest).
 
@@ -21,7 +21,7 @@ This is an early version, tested on one Fanatec ClubSport wheel base. Keep your 
 
 ## Requirements
 
-- **[VODKA](https://github.com/skuza-oss/vodka/releases/latest)** with the game build 1.0.2.1. Tested on VODKA 0.6.3.
+- **[VODKA](https://github.com/skuza-oss/vodka/releases/latest)** with the game build 1.0.2.1. Tested on VODKA 0.7.0 and 0.7.2.
 - **[VISE](https://github.com/letilav0/VISE/releases/latest)**: it loads the plugin, and its ViceHook gives the plugin the car data for the force feedback.
   - VODKA 0.7.0 or newer: install it in the launcher under **Mods → VISE**.
   - Older VODKA: download `VISE-Runner-Bundle-<version>-windows-x64.zip` from the link above, extract it and double-click `Install-VISE.cmd`. It finds your VODKA folder by itself.
@@ -33,7 +33,7 @@ This is an early version, tested on one Fanatec ClubSport wheel base. Keep your 
 ## Install
 
 1. Close VODKA and the launcher.
-2. Open the `VODKA-Wheel-FFB-0.4.1` folder in the zip and copy what is inside it into your VODKA folder (the folder with `vodka.exe`):
+2. Open the `VODKA-Wheel-FFB-0.4.2` folder in the zip and copy what is inside it into your VODKA folder (the folder with `vodka.exe`):
    - `plugins\stuur-ffb.asi` goes into `plugins\`.
    - The `stuur` folder goes next to `vodka.exe`.
 3. Run `stuur\Setup wheel.cmd` and follow the steps: centre, turn left, throttle, brake, then pick a wheel button for each Xbox button. The setup writes `stuur\mapping.txt`.
@@ -105,7 +105,7 @@ The plugin is an unsigned DLL that is loaded into the game, and `Setup wheel.cmd
 ## Kort in het Nederlands
 
 1. Sluit VODKA.
-2. Kopieer wat in de map `VODKA-Wheel-FFB-0.4.1` in de zip staat naar je VODKA-map (waar `vodka.exe` staat).
+2. Kopieer wat in de map `VODKA-Wheel-FFB-0.4.2` in de zip staat naar je VODKA-map (waar `vodka.exe` staat).
 3. Start `stuur\Setup wheel.cmd` en volg de stappen.
 4. Start VODKA gewoon via de launcher.
 

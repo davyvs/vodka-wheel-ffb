@@ -929,11 +929,17 @@ impl Wheel {
         self.sent = Some(out);
     }
 
-    unsafe fn start_all(&mut self) {
+    /// Starts every effect; returns the first failure, or 0.
+    unsafe fn start_all(&mut self) -> i32 {
+        let mut first_error = 0;
         for fx in self.springs.into_iter().chain([self.damper, self.friction, self.sine]) {
             let start: StartFn = method(fx, FX_START);
-            start(fx, 1, 0);
+            let hr = start(fx, 1, 0);
+            if hr < 0 && first_error == 0 {
+                first_error = hr;
+            }
         }
+        first_error
     }
 
     /// Something reset the device (it stops and unloads every effect): send the parameters again
@@ -952,15 +958,19 @@ impl Wheel {
             return;
         }
         self.last_kick_ms = now;
+        // Another program that opens the wheel takes DirectInput's exclusive access away, and the
+        // effects are unloaded with it. Take the access back first, then load and start them again.
+        let acquire: AcquireFn = method(self.device, DEV_ACQUIRE);
+        let acquired = acquire(self.device);
         if let Some(out) = self.sent.take() {
             self.apply(out);
         }
-        self.start_all();
+        let started = self.start_all();
         self.restarts += 1;
         if self.restarts <= 5 || self.restarts % 50 == 0 {
             log(&format!(
-                "effects were not playing (status 0x{:08x}); restarted ({} so far)",
-                hr as u32, self.restarts
+                "effects were not playing (status 0x{:08x}); acquire 0x{:08x}, start 0x{:08x}; restarted ({} so far)",
+                hr as u32, acquired as u32, started as u32, self.restarts
             ));
         }
     }
@@ -2296,10 +2306,10 @@ pub unsafe extern "system" fn DllMain(module: Handle, reason: u32, _reserved: *m
         match load_vice() {
             Some(vice) => {
                 let _ = VICE.set(vice);
-                log("stuur-ffb 0.4.1 loaded; registering script with ViceHook");
+                log("stuur-ffb 0.4.2 loaded; registering script with ViceHook");
                 (vice.script_register)(module, script_main);
             }
-            None => log("stuur-ffb 0.4.1 loaded, but ViceHook.dll is not available: the wheel steers, force feedback stays off"),
+            None => log("stuur-ffb 0.4.2 loaded, but ViceHook.dll is not available: the wheel steers, force feedback stays off"),
         }
         // The wheel input does not need game scripts: it starts as soon as VODKA has SDL up.
         start_manager();
